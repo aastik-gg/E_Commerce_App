@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+
+/* Default theme: NEON (app-wide default) */
+:root {
+	--bg: radial-gradient(1000px 600px at 10% 10%, rgba(13,148,136,0.14), transparent),
+				 radial-gradient(1000px 600px at 90% 90%, rgba(99,102,241,0.08), transparent),
+				 #05060a;
+	--card: rgba(255,255,255,0.03);
+	--text: #dbeafe;
+	--muted: #94a3b8;
+	--accent: linear-gradient(90deg,#06b6d4,#7c3aed);
+	--glass: rgba(255,255,255,0.035);
+}
+
+/* Light / Minimal (alternate) */
+[data-theme="minimal"] {
+	--bg: #f7fafc;
+	--card: #ffffff;
+	--text: #0f1724;
+	--muted: #475569;
+	--accent: #3b82f6;
+	--glass: rgba(2,6,23,0.04);
+}
+
+/* Dark (alternate) */
+[data-theme="dark"] {
+	--bg: linear-gradient(180deg,#071026 0%, #0b1220 100%);
+	--card: rgba(255,255,255,0.03);
+	--text: #e6eef8;
+	--muted: #9aa6b2;
+	--accent: #06b6d4;
+	--glass: rgba(255,255,255,0.03);
+}
+
+/* Utility classes that use variables */
+.app-root {
+	background: var(--bg);
+	color: var(--text);
+}
+
+.panel {
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+	border-radius: 12px;
+	box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+	backdrop-filter: blur(6px);
+}
+
+.theme-btn {
+	width: 38px;
+	height: 28px;
+	border-radius: 8px;
+	display: inline-block;
+	border: 1px solid rgba(255,255,255,0.06);
+}
+
+.accent-gradient {
+	background: var(--accent);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Navbar specific styles */
+.navbar-root {
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+	border-radius: 0; /* full-bleed so no rounded edges cut off */
+	padding: 0;
+	box-shadow: 0 8px 30px rgba(99,102,241,0.08), 0 2px 8px rgba(6,182,212,0.04);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid rgba(124,58,237,0.06);
+}
+
+.navbar-inner { width: 100%; }
+
+.navbar-root .brand .panel {
+	box-shadow: 0 6px 18px rgba(7,10,20,0.6);
+}
+
+.nav-link {
+	color: var(--text);
+	opacity: 0.9;
+	padding: 8px 10px;
+	border-radius: 8px;
+	transition: all 180ms ease-in-out;
+}
+.nav-link:hover {
+	transform: translateY(-2px);
+	color: #fff;
+	text-shadow: 0 2px 18px rgba(124,58,237,0.18);
+}
+
+.nav-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: linear-gradient(90deg, rgba(6,182,212,0.12), rgba(124,58,237,0.12));
+	color: var(--text);
+	padding: 8px 12px;
+	border-radius: 10px;
+	border: 1px solid rgba(255,255,255,0.04);
+	backdrop-filter: blur(6px);
+	transition: transform .18s ease, box-shadow .18s ease;
+}
+.nav-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(124,58,237,0.12); }
+.nav-cta.secondary { background: transparent; border: 1px solid rgba(255,255,255,0.03); }
+
+.cart-badge {
+	position: absolute;
+	top: -8px;
+	left: -8px;
+	background: linear-gradient(90deg,#06b6d4,#7c3aed);
+	color: #06121a;
+	font-weight: 600;
+	font-size: 11px;
+	padding: 3px 7px;
+	border-radius: 999px;
+	box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+}
+
+.navbar-icons { color: var(--text); opacity: 0.95 }
+
+/* Product list action buttons */
+.action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
+}
+
+.action-btn:hover { transform: translateY(-2px); }
+
+.action-inactive {
+	background: rgba(255,255,255,0.02);
+	color: var(--muted);
+	border: 1px solid rgba(255,255,255,0.02);
+}
+
+.featured-flag {
+	background: linear-gradient(90deg,#FFD54F,#FFB300);
+	color: #06121a; /* dark text for contrast */
+	box-shadow: 0 10px 30px rgba(255,181,60,0.12);
+}
+.featured-flag:hover { box-shadow: 0 14px 40px rgba(255,181,60,0.16); transform: scale(1.06); }
+
+.delete-btn {
+	transition: transform .12s ease, filter .12s ease, color .12s ease;
+	color: rgba(255,99,132,0.9);
+}
+.delete-btn:hover { transform: scale(1.08); filter: brightness(1.08); box-shadow: 0 8px 26px rgba(255,99,132,0.08); }
+
+
